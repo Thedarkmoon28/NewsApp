@@ -59,31 +59,31 @@ fun NewsScreen() {
         NewsItem(
             title = "El presidente de EE.UU. no muestra signos de arrepentimiento...", 
             date = "febrero 08 - 2024",
-            imageUrl = "https://picsum.photos/id/10/800/600"
+            imageUrl = "" // Vacío para que se vea el color morado de fondo
         ),
         NewsItem(
             title = "Bañarse en la piscina de Cleopatra", 
             date = "febrero 08 - 2024",
-            imageUrl = "https://picsum.photos/id/20/800/600"
+            imageUrl = ""
         )
     )
 
     val worldNews = listOf(
         NewsItem(
             title = "El presidente de EE.UU. no muestra signos de arrepentimiento...",
-            imageUrl = "https://picsum.photos/id/30/400/400"
+            imageUrl = "https://s.france24.com/media/display/40b23552-18ac-11f1-93ce-005056a90284/w:1024/p:16x9/2026-03-04T210712Z-1574596812-RC2WXJAGVD37-RTRMADP-3-USA-TRUMP.jpg"
         ),
         NewsItem(
             title = "Bañarse en la piscina del desierto de Cleopatra",
-            imageUrl = "https://picsum.photos/id/40/400/400"
+            imageUrl = "https://i.pinimg.com/474x/2a/76/25/2a7625ac4df0f40300da1fe2e5025d93.jpg"
         ),
         NewsItem(
             title = "Gigantes tecnológicos",
-            imageUrl = "https://picsum.photos/id/50/400/400"
+            imageUrl = "https://www.tabascohoy.com/wp-content/uploads/2026/02/D-2026-02-23T184529.897-1024x687.jpg"
         ),
         NewsItem(
             title = "El rover de Marte envía",
-            imageUrl = "https://picsum.photos/id/60/400/400"
+            imageUrl = "https://www.entrepreneur.com/wp-content/uploads/sites/2/2016/07/20150224203518-planet-mars.jpeg"
         )
     )
 
@@ -108,7 +108,7 @@ fun NewsScreen() {
                         text = "Ultimas noticias",
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onBackground
                     )
                     
                     Spacer(modifier = Modifier.height(16.dp))
@@ -128,7 +128,7 @@ fun NewsScreen() {
                         text = "Alrededor del mundo",
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onBackground
                     )
                     
                     Spacer(modifier = Modifier.height(16.dp))
@@ -152,20 +152,19 @@ fun SearchBar() {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
-        placeholder = { Text("Buscar", color = Color.Gray) },
+        placeholder = { Text("Buscar") },
         leadingIcon = {
             Icon(
                 imageVector = Icons.Outlined.Home,
-                contentDescription = "Search Icon",
-                tint = Color(0xFF3F51B5)
+                contentDescription = "Search Icon"
             )
         },
         shape = RoundedCornerShape(30.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            unfocusedBorderColor = Color(0xFF3F51B5),
-            focusedBorderColor = Color(0xFF3F51B5),
-            unfocusedContainerColor = Color.White,
-            focusedContainerColor = Color.White
+            unfocusedBorderColor = MaterialTheme.colorScheme.primary,
+            focusedBorderColor = MaterialTheme.colorScheme.primary,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+            focusedContainerColor = MaterialTheme.colorScheme.surface
         ),
         singleLine = true
     )
@@ -183,7 +182,7 @@ fun TabsRow() {
                 text = "Noticias",
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onBackground
             )
             Spacer(modifier = Modifier.height(4.dp))
             Box(
@@ -191,20 +190,20 @@ fun TabsRow() {
                     .width(45.dp)
                     .height(4.dp)
                     .clip(RoundedCornerShape(2.dp))
-                    .background(Color(0xFF7B61FF))
+                    .background(Color(0xFF7B61FF)) // Morado de los tabs
             )
         }
         Text(
             text = "Eventos",
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
-            color = Color.LightGray
+            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
         )
         Text(
             text = "Clima",
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
-            color = Color.LightGray
+            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
         )
     }
 }
@@ -216,14 +215,14 @@ fun LatestNewsCard(news: NewsItem) {
             .width(280.dp)
             .height(220.dp)
             .clip(RoundedCornerShape(28.dp))
-            .background(news.color)
+            .background(Color(0xFF6200EE)) // Color morado vibrante como el de la imagen
     ) {
         AsyncImage(
             model = news.imageUrl,
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop,
-            alpha = 0.6f // Darken a bit to make text readable
+            alpha = 0.6f
         )
         
         Column(
@@ -256,7 +255,7 @@ fun NewsCard(news: NewsItem) {
             .fillMaxWidth()
             .height(200.dp)
             .clip(RoundedCornerShape(24.dp))
-            .background(Color.LightGray)
+            .background(MaterialTheme.colorScheme.surfaceVariant)
     ) {
         AsyncImage(
             model = news.imageUrl,
@@ -265,21 +264,20 @@ fun NewsCard(news: NewsItem) {
             contentScale = ContentScale.Crop
         )
         
-        // Overlay label at the bottom
         Box(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .padding(8.dp)
                 .clip(RoundedCornerShape(20.dp))
-                .background(Color(0xFFD3D3D3).copy(alpha = 0.9f))
+                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.9f))
                 .padding(12.dp)
         ) {
             Text(
                 text = news.title,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black,
+                color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 3,
                 lineHeight = 16.sp
             )
@@ -290,6 +288,14 @@ fun NewsCard(news: NewsItem) {
 @Preview(showBackground = true)
 @Composable
 fun NewsScreenPreview() {
+    NewsAppTheme {
+        NewsScreen()
+    }
+}
+
+@Preview(showBackground = true, uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES)
+@Composable
+fun NewsScreenDarkPreview() {
     NewsAppTheme {
         NewsScreen()
     }
